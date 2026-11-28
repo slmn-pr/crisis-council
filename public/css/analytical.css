@@ -1054,3 +1054,22 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; color: #17243a !important; }
+  .topbar, #screen-intro, #screen-game, .action-row, .print-actions,
+  button, a { display: none !important; }
+  #screen-result, #screen-result.active { display: block !important; }
+  .result-wrap { width: 100%; margin: 0; padding: 0; }
+  .profile-hero, .comp-card, .need-card, .insight-card, .suggest-row {
+    break-inside: avoid; box-shadow: none !important; color: #17243a !important;
+    background: #fff !important; border: 1px solid #dce4f0 !important;
+  }
+  .profile-title, .profile-type, .profile-desc, .comp-name, .need-name,
+  .need-level, .suggest-text, .suggest-text h4, .suggest-text p, h3, h4 {
+    color: #17243a !important;
+  }
+  .comp-dot-meter, .need-bar-wrap { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
