@@ -459,6 +459,21 @@ function finishRoom() {
 // ════════════════════════════════
 // SHOW RESULTS
 // ════════════════════════════════
+async function updateParticipantRank(finalScore) {
+    const rankElement = document.getElementById('final-rank');
+    try {
+        const { leaderboard } = await API.leaderboard();
+        const participants = Array.isArray(leaderboard) ? leaderboard : [];
+        const higherScores = participants.filter(entry => Number(entry.score) > finalScore).length;
+        rankElement.textContent = participants.length
+            ? `رتبه در بین شرکت‌کنندگان ثبت‌شده: ${toPersian(higherScores + 1)} از ${toPersian(participants.length)}`
+            : 'هنوز شرکت‌کننده‌ای ثبت نشده است';
+    }
+    catch (error) {
+        console.error('Could not calculate participant rank:', error);
+        rankElement.textContent = 'رتبه در حال حاضر در دسترس نیست';
+    }
+}
 function showResults() {
     showScreen('screen-results');
     const skillEmojis = { logic: '🧮', bio: '🧪', market: '📈', art: '🎨', command: '🎖', workshop: '🔧', comm: '🗣', puzzle: '🧩' };
@@ -481,9 +496,8 @@ function showResults() {
     });
     const finalScore = Math.round(total * 1.25);
     document.getElementById('final-score').textContent = toPersian(finalScore);
-    // Rank simulation
-    const rank = Math.max(1, Math.round(10000 - finalScore * 85));
-    document.getElementById('final-rank').textContent = `رتبه تخمینی: ${toPersian(rank)} از ۱۰۰,۰۰۰ شرکت‌کننده`;
+    document.getElementById('final-rank').textContent = 'در حال محاسبه رتبه...';
+    updateParticipantRank(finalScore);
     // Animate bars
     setTimeout(() => {
         document.querySelectorAll('.skill-bar-fill').forEach(b => {
@@ -536,7 +550,11 @@ renderRooms();
     window.showResults = function () {
         _show.apply(this, arguments);
         const total = rooms.reduce((a, r) => a + (roomScores[r.id] || 0), 0);
-        API.saveResult('scored', { roomScores: { ...roomScores }, finalScore: Math.round(total * 1.25) })
-            .catch(() => { });
+        const finalScore = Math.round(total * 1.25);
+        API.saveResult('scored', { roomScores: { ...roomScores }, finalScore })
+            .then(() => updateParticipantRank(finalScore))
+            .catch(() => {
+                document.getElementById('final-rank').textContent = 'ثبت نتیجه انجام نشد؛ رتبه قابل محاسبه نیست';
+            });
     };
 })();
