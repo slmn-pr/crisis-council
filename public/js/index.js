@@ -61,3 +61,20 @@ function updateCountdown() {
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+
+// Display the signed-in participant on the homepage navigation.
+const userSession = document.getElementById('user-session');
+if (userSession) {
+  API.me().then(({ user }) => {
+    const avatar = document.getElementById('user-session-avatar');
+    const name = document.getElementById('user-session-name');
+    if (avatar && name) {
+      avatar.textContent = user.avatar || '🙂';
+      name.textContent = [user.firstName, user.lastName].filter(Boolean).join(' ');
+      userSession.hidden = false;
+    }
+  }).catch(() => {
+    userSession.hidden = true;
+  });
+}
