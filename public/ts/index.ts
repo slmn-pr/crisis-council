@@ -66,7 +66,7 @@ setInterval(updateCountdown, 1000);
 
 // Display the signed-in participant on the homepage navigation.
 const userSession = document.getElementById('user-session');
-if (userSession && window.API) {
+if (userSession) {
   API.me().then(({ user }) => {
     const avatar = document.getElementById('user-session-avatar');
     const name = document.getElementById('user-session-name');
