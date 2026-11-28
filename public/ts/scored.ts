@@ -473,6 +473,23 @@ function finishRoom() {
 // ════════════════════════════════
 // SHOW RESULTS
 // ════════════════════════════════
+async function updateParticipantRank(finalScore: number) {
+  const rankElement = document.getElementById('final-rank');
+  rankElement.textContent = 'در حال محاسبه رتبه...';
+  try {
+    const { leaderboard } = await API.leaderboard();
+    const participants = Array.isArray(leaderboard) ? leaderboard : [];
+    const higherScores = participants.filter((entry: any) => Number(entry.score) > finalScore).length;
+    const participantCount = participants.length;
+    rankElement.textContent = participantCount === 0
+      ? 'هنوز شرکت‌کننده‌ای ثبت نشده است'
+      : `رتبه در بین شرکت‌کنندگان ثبت‌شده: ${toPersian(higherScores + 1)} از ${toPersian(participantCount)}`;
+  } catch (error) {
+    console.error('Could not calculate participant rank:', error);
+    rankElement.textContent = 'رتبه در حال حاضر در دسترس نیست';
+  }
+}
+
 function showResults() {
   showScreen('screen-results');
 
@@ -500,9 +517,8 @@ function showResults() {
   const finalScore = Math.round(total * 1.25);
   document.getElementById('final-score').textContent = toPersian(finalScore);
 
-  // Rank simulation
-  const rank = Math.max(1, Math.round(10000 - finalScore * 85));
-  document.getElementById('final-rank').textContent = `رتبه تخمینی: ${toPersian(rank)} از ۱۰۰,۰۰۰ شرکت‌کننده`;
+  document.getElementById('final-rank').textContent = 'در حال محاسبه رتبه...';
+  updateParticipantRank(finalScore);
 
   // Animate bars
   setTimeout(() => {
