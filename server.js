@@ -438,6 +438,7 @@ app.get("/api/leaderboard", async (req, res, next) => {
         best.set(row.user_id, { nickname: row.nickname, avatar: row.avatar, score });
       }
     }
+    // Return the complete participant set so the UI can report a truthful rank.
     const leaderboard = [...best.values()].sort((left, right) => right.score - left.score);
     return res.json({ leaderboard });
   } catch (error) {
