@@ -12,18 +12,15 @@
 html { color-scheme: light !important; background: var(--light-bg) !important; }
 body {
   color: var(--light-text) !important;
-  background:
-    radial-gradient(ellipse at 8% 8%, rgba(59,130,246,.09), transparent 32rem),
-    radial-gradient(ellipse at 92% 24%, rgba(124,58,237,.07), transparent 30rem),
-    linear-gradient(180deg, #fbfcff 0%, #f2f6fc 100%) !important;
+  background: #070b14 !important;
 }
 nav, .topbar, footer {
   color: var(--light-text) !important;
-  background: rgba(255,255,255,.88) !important;
+  background: rgba(7,11,23,.88) !important;
   border-color: var(--light-border) !important;
   box-shadow: 0 6px 24px rgba(31,53,86,.06) !important;
 }
-.nav-logo { color: #2457a6 !important; background: none !important; -webkit-text-fill-color: #2457a6 !important; }
+.nav-logo { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff !important; }
 .btn-outline, .back-btn, .back-link { color: #315477 !important; background: #fff !important; border-color: #d5dfed !important; }
 .btn-outline:hover, .back-btn:hover, .back-link:hover { color: #174ea6 !important; background: #edf4ff !important; }
 .hero {
@@ -62,7 +59,7 @@ nav, .topbar, footer {
 .divider { background: linear-gradient(90deg,transparent,#c6d8f1,#d5c9f5,transparent) !important; }
 footer { color: #64748b !important; }
 .footer-logo { color: #315477 !important; }
-.mission-badge { color: #365a91 !important; background: #edf4ff !important; border-color: #d4e2f5 !important; }
+.mission-badge { color: #ffffff !important; background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.18) !important; }
 .timer-bar { color: #a33d4d !important; background: #fff1f2 !important; border-color: #f3d2d8 !important; }
 .intro-title { background-image: linear-gradient(120deg,#173b70 8%,#b7791f 48%,#6354a5 95%) !important; }
 .intro-desc, .description { color: var(--light-muted) !important; }
@@ -84,3 +81,5 @@ h1 { color: #172f52 !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.user-session { color: #f8fafc !important; background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.18) !important; }
