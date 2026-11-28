@@ -7,9 +7,9 @@
 
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 
-  <script src="../js/api.js"></script>
+  <script src="../js/api.js" defer></script>
   <link rel="stylesheet" href="../css/analytical.css">
-  <link rel="stylesheet" href="../css/light-theme.css">
+
 </head>
 <body>
 
@@ -23,6 +23,10 @@
     بازگشت به خانه
   </a>
   <div class="mission-badge">ماموریت ۰۲ · تحلیلی</div>
+  <div class="mission-user" data-user-session hidden aria-live="polite">
+          <span class="mission-user-avatar" data-user-avatar aria-hidden="true"></span>
+          <span class="mission-user-name" data-user-name></span>
+        </div>
   <div style="font-size:0.82rem; color:#94a3b8;">
     سناریو <span id="sc-num">۱</span> از <span id="sc-total">۵</span>
   </div>
@@ -138,8 +142,9 @@
       <div id="suggest-list"></div>
     </div>
 
-    <div class="action-row">
-      <a href="team.html" class="btn-cyan">👥 ادامه: سناریو گروهی</a>
+    <div class="action-row print-actions">
+      <button type="button" class="btn-cyan" onclick="window.print()">📄 دانلود گزارش PDF</button>
+      <a href="team.html" class="btn-cyan">👥 چالش گروهی ۲۰۵۰</a>
       <a href="../index.html" class="btn-ghost">← بازگشت به خانه</a>
     </div>
   </div>

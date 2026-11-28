@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ماموریت ۰۱ – چالش قهرمان مناطق</title>
 
-    <script src="../js/api.js"></script>
+    <script src="../js/api.js" defer></script>
     <link rel="stylesheet" href="../css/scored.css" />
-    <link rel="stylesheet" href="../css/light-theme.css" />
   </head>
   <body>
     <!-- TOPBAR -->
@@ -43,6 +42,10 @@
         style="font-weight: 900; font-size: 0.85rem; letter-spacing: 0.5px"
       >
         ماموریت ۰۱ - سناریو امتیازی
+      </div>
+<div class="mission-user" data-user-session hidden aria-live="polite">
+        <span class="mission-user-avatar" data-user-avatar aria-hidden="true"></span>
+        <span class="mission-user-name" data-user-name></span>
       </div>
       <div class="timer-bar">
         <span class="timer-dot"></span>
@@ -186,7 +189,7 @@
         </div>
 
         <div class="skills-breakdown">
-          <h3>📊 کارنامه مهارتی — نمره در برابر میانگین کشوری سمپاد</h3>
+          <h3>📊 کارنامه مهارتی — نمره در برابر میانگین</h3>
           <div id="skills-list"><!-- JS --></div>
         </div>
 
@@ -195,7 +198,8 @@
           <div id="suggestions-list"><!-- JS --></div>
         </div>
 
-        <div class="action-row">
+        <div class="action-row print-actions">
+          <button type="button" class="btn-gold" onclick="window.print()">📄 دانلود کارنامه PDF</button>
           <a href="analytical.html" class="btn-gold">🧠 ادامه: سناریو تحلیلی</a>
           <a href="../index.html" class="btn-ghost">← بازگشت به خانه</a>
         </div>

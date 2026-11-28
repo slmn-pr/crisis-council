@@ -24,11 +24,32 @@ window.API = {
     results: () => call('GET', '/api/results'),
     leaderboard: () => call('GET', '/api/leaderboard')
 };
-if (!isLoginPage && document.documentElement.hasAttribute('data-require-login')) {
-    API.me().then(({ user }) => {
+const isProtectedPage = !isLoginPage && document.documentElement.hasAttribute('data-require-login');
+const userSessionBadges = document.querySelectorAll('[data-user-session]');
+if (isProtectedPage || userSessionBadges.length > 0) {
+    const currentUserPromise = API.me().then(({ user }) => {
         window.currentUser = user;
-    }).catch(() => {
-        const next = location.pathname.split('/').pop();
-        location.replace('/pages/login.html?next=' + encodeURIComponent(next));
+        return user;
     });
+    if (isProtectedPage) {
+        currentUserPromise.catch(() => {
+            const next = location.pathname.split('/').pop();
+            location.replace('/pages/login.html?next=' + encodeURIComponent(next));
+        });
+    }
+    if (userSessionBadges.length > 0) {
+        currentUserPromise.then(user => {
+            userSessionBadges.forEach(badge => {
+                const avatar = badge.querySelector('[data-user-avatar]');
+                const name = badge.querySelector('[data-user-name]');
+                if (avatar && name) {
+                    avatar.textContent = user.avatar || '🙂';
+                    name.textContent = [user.firstName, user.lastName].filter(Boolean).join(' ');
+                    badge.hidden = false;
+                }
+            });
+        }).catch(() => {
+            userSessionBadges.forEach(badge => { badge.hidden = true; });
+        });
+    }
 }

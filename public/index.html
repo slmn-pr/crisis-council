@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ماموریت آینده – عملیات نجات شهر ۲۰۵۰</title>
-    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="theme-color" content="#070b14" />
     <meta
       name="description"
       content="ماموریت آینده؛ عملیات نجات شهر ۲۰۵۰ و تجربه سه سناریو برای شناخت استعدادها و مسیر تحصیلی."
@@ -13,7 +13,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link rel="stylesheet" href="./css/index.css" />
-    <link rel="stylesheet" href="./css/light-theme.css" />
   </head>
   <body>
     <canvas id="starfield"></canvas>
@@ -24,6 +23,10 @@
         <div style="display: flex; align-items: center; gap: 0.8rem">
           <img src="/assets/logo.webp" alt="لوگو سمپاد" class="site-logo" />
           <span class="nav-logo">MISSION 2050</span>
+        </div>
+        <div id="user-session" class="user-session" hidden aria-live="polite">
+          <span id="user-session-avatar" aria-hidden="true"></span>
+          <span id="user-session-name"></span>
         </div>
         <div
           style="
@@ -696,6 +699,7 @@
       </footer>
     </div>
 
+    <script src="/js/api.js" defer></script>
     <script src="/js/index.js" defer></script>
   </body>
 </html>

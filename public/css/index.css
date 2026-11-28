@@ -1213,3 +1213,18 @@ footer {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+.user-session {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .8rem;
+  border: 1px solid rgba(148,176,220,.2);
+  border-radius: 999px;
+  color: #f8fafc;
+  background: rgba(255,255,255,.08);
+  font-weight: 700;
+}
+.user-session[hidden] { display: none !important; }
+#user-session-avatar { font-size: 1.25rem; }
