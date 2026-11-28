@@ -435,16 +435,10 @@ app.get("/api/leaderboard", async (req, res, next) => {
     for (const row of rows) {
       const score = Number(row.data?.finalScore) || 0;
       if (!best.has(row.user_id) || score > best.get(row.user_id).score) {
-        best.set(row.user_id, {
-          nickname: row.nickname,
-          avatar: row.avatar,
-          score,
-        });
+        best.set(row.user_id, { nickname: row.nickname, avatar: row.avatar, score });
       }
     }
-    const leaderboard = [...best.values()]
-      .sort((left, right) => right.score - left.score)
-      .slice(0, 20);
+    const leaderboard = [...best.values()].sort((left, right) => right.score - left.score);
     return res.json({ leaderboard });
   } catch (error) {
     return next(error);
