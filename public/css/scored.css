@@ -1139,3 +1139,22 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff !important; color: #17243a !important; }
+  .topbar, #screen-intro, #screen-rooms, #screen-game, .action-row,
+  .print-actions, button, a { display: none !important; }
+  #screen-results, #screen-results.active { display: block !important; }
+  .result-screen { width: 100%; margin: 0; padding: 0; }
+  .result-hero, .skills-breakdown, .suggestion-card {
+    break-inside: avoid; box-shadow: none !important; color: #17243a !important;
+    background: #fff !important; border: 1px solid #dce4f0 !important;
+  }
+  .result-score, .result-score-label, .result-rank, .skills-breakdown h3,
+  .suggestion-card h3, .skill-name, .skill-pct, .suggest-info,
+  .suggest-info h4, .suggest-info p { color: #17243a !important; }
+  .skill-bar-wrap { background: #e8edf5 !important; }
+  .skill-bar-fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
