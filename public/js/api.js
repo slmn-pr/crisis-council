@@ -32,3 +32,22 @@ if (!isLoginPage && document.documentElement.hasAttribute('data-require-login'))
         location.replace('/pages/login.html?next=' + encodeURIComponent(next));
     });
 }
+
+
+// Reuse the authenticated session for compact identity badges on mission pages.
+const userSessionBadges = document.querySelectorAll('[data-user-session]');
+if (userSessionBadges.length) {
+  API.me().then(({ user }) => {
+    userSessionBadges.forEach(badge => {
+      const avatar = badge.querySelector('[data-user-avatar]');
+      const name = badge.querySelector('[data-user-name]');
+      if (avatar && name) {
+        avatar.textContent = user.avatar || '🙂';
+        name.textContent = [user.firstName, user.lastName].filter(Boolean).join(' ');
+        badge.hidden = false;
+      }
+    });
+  }).catch(() => {
+    userSessionBadges.forEach(badge => { badge.hidden = true; });
+  });
+}
