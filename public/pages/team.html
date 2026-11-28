@@ -1,235 +1,38 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-require-login>
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ماموریت ۰۳ – شورای بحران ۲۰۵۰</title>
-
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-
-  <script src="../js/api.js"></script>
-  <link rel="stylesheet" href="../css/team.css">
-</head>
-<body>
-
-<div class="topbar">
-  <a href="../index.html" class="back-btn">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M3 12L12 3L21 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M9 21V12H15V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M5 10V21H19V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    بازگشت به خانه
-  </a>
-  <div class="mission-badge">ماموریت ۰۳ · گروهی</div>
-  <div class="main-timer" id="topbar-timer">۳۰:۰۰</div>
-</div>
-
-<!-- ══ INTRO ══ -->
-<div id="screen-intro" class="screen active">
-  <div class="intro-wrap">
-    <span class="intro-icon">👥</span>
-    <div class="intro-eyebrow">ماموریت ۰۳ · سناریو گروهی</div>
-    <h1 class="intro-title">شورای بحران ۲۰۵۰</h1>
-    <p class="intro-desc">
-      تیم تو آماده است. هر نفر بخشی از کد ۱۶ رقمی را دارد.
-      با همکاری، کد را بازسازی کنید — اما مراقب باش،
-      یک نفر اطلاعات نادرست دارد!
-    </p>
-
-    <div class="team-preview">
-      <div class="agent-card you">
-        <span class="agent-avatar">🧑‍💻</span>
-        <div class="agent-name">تو</div>
-        <div class="agent-role">مأمور ۱ — شما</div>
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7fb" />
+    <meta name="description" content="سناریوی گروهی شورای بحران ۲۰۵۰ به‌زودی در دسترس خواهد بود." />
+    <title>ماموریت ۰۳ – شورای بحران ۲۰۵۰ | به‌زودی</title>
+    <link rel="stylesheet" href="../css/coming-soon.css" />
+    <link rel="stylesheet" href="../css/light-theme.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="back-link" href="../index.html" aria-label="بازگشت به صفحه اصلی">
+        <span aria-hidden="true">←</span>
+        بازگشت به خانه
+      </a>
+      <span class="mission-label">ماموریت ۰۳ · گروهی</span>
+    </header>
+    <main class="coming-soon">
+      <div class="mission-icon" aria-hidden="true">👥</div>
+      <p class="eyebrow">CRISIS COUNCIL · MISSION 03</p>
+      <span class="status">COMING SOON</span>
+      <h1>شورای بحران ۲۰۵۰</h1>
+      <p class="description">
+        این مأموریت هنوز آماده‌ی اجرا نیست. تجربه‌ی گروهی شورای بحران در حال
+        آماده‌سازی است تا بتوانید در یک تیم، اطلاعات را به اشتراک بگذارید و
+        برای نجات شهر ۲۰۵۰ تصمیم‌های مشترک بگیرید.
+      </p>
+      <div class="feature-list" aria-label="قابلیت‌های در دست توسعه">
+        <div class="feature"><span aria-hidden="true">🧩</span><span>تشکیل تیم و تقسیم نقش‌ها</span></div>
+        <div class="feature"><span aria-hidden="true">🔄</span><span>همکاری و تبادل اطلاعات</span></div>
+        <div class="feature"><span aria-hidden="true">🎯</span><span>تصمیم‌گیری گروهی در شرایط بحران</span></div>
       </div>
-      <div class="agent-card">
-        <span class="agent-avatar">👩‍🔬</span>
-        <div class="agent-name">سارا</div>
-        <div class="agent-role">مأمور ۲ — تهران</div>
-      </div>
-      <div class="agent-card">
-        <span class="agent-avatar">👨‍💼</span>
-        <div class="agent-name">علی</div>
-        <div class="agent-role">مأمور ۳ — اصفهان</div>
-      </div>
-      <div class="agent-card">
-        <span class="agent-avatar">👩‍🎓</span>
-        <div class="agent-name">نازنین</div>
-        <div class="agent-role">مأمور ۴ — مشهد</div>
-      </div>
-    </div>
-
-    <button class="start-btn" onclick="startMission()">▶ شروع عملیات</button>
-  </div>
-</div>
-
-<!-- ══ GAME ══ -->
-<div id="screen-game" class="screen">
-  <div class="game-wrap">
-    <div class="mission-progress">
-      <div class="progress-label">
-        <span>پیشرفت عملیات</span>
-        <span id="progress-pct">۰٪</span>
-      </div>
-      <div class="progress-bar">
-        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
-      </div>
-    </div>
-
-    <div class="game-layout">
-      <!-- MAIN CONTENT -->
-      <div class="main-game">
-        <div class="game-title-bar">
-          <h2 id="phase-title">فاز ۱: دریافت اطلاعات اولیه</h2>
-          <div class="timer-big" id="game-timer">۳۰:۰۰</div>
-        </div>
-
-        <!-- Story panel -->
-        <div class="story-panel" id="story-panel">
-          <span class="story-badge" id="story-badge">BRIEFING</span>
-          <p id="story-text"></p>
-        </div>
-
-        <!-- Code display -->
-        <div class="code-display">
-          <span class="code-label">کد نجات ۱۶ رقمی — باید تکمیل شود</span>
-          <div class="code-segments" id="code-segments"></div>
-        </div>
-
-        <!-- Decisions -->
-        <div class="decision-section">
-          <h3 id="decision-question">اقدام بعدی تو:</h3>
-          <div class="decision-grid" id="decision-grid"></div>
-        </div>
-      </div>
-
-      <!-- SIDEBAR -->
-      <div class="sidebar">
-        <div class="team-sidebar">
-          <h4>وضعیت تیم</h4>
-          <div class="member-row">
-            <span class="member-av">🧑‍💻</span>
-            <div class="member-info">
-              <div class="member-name">تو</div>
-              <div class="member-status active"><span class="online-dot"></span>آنلاین</div>
-            </div>
-          </div>
-          <div class="member-row">
-            <span class="member-av">👩‍🔬</span>
-            <div class="member-info">
-              <div class="member-name">سارا</div>
-              <div class="member-status active" id="sara-status"><span class="online-dot"></span>در حال تایپ...</div>
-            </div>
-          </div>
-          <div class="member-row">
-            <span class="member-av">👨‍💼</span>
-            <div class="member-info">
-              <div class="member-name">علی</div>
-              <div class="member-status active" id="ali-status"><span class="online-dot"></span>آنلاین</div>
-            </div>
-          </div>
-          <div class="member-row">
-            <span class="member-av">👩‍🎓</span>
-            <div class="member-info">
-              <div class="member-name">نازنین</div>
-              <div class="member-status active" id="nazanin-status"><span class="online-dot"></span>آنلاین</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="clue-box">
-          <h4>📋 سرنخ‌های تیم</h4>
-          <div id="clues-list">
-            <div class="clue-item">منتظر اطلاعات تیم...</div>
-          </div>
-        </div>
-
-        <div class="event-log">
-          <h4>📡 گزارش عملیات</h4>
-          <div id="event-log-items">
-            <div class="log-item"><span class="log-time">00:00</span> عملیات آغاز شد</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ RESULTS ══ -->
-<div id="screen-result" class="screen">
-  <div class="result-wrap">
-    <div class="result-hero-team">
-      <span class="result-badge-big" id="r-badge">🏅</span>
-      <div class="result-outcome" id="r-outcome-label">نتیجه عملیات</div>
-      <h2 class="result-outcome-title" id="r-outcome-title">ماموریت موفق!</h2>
-      <p style="color:rgba(232,234,246,0.65); font-size:0.95rem; margin-top:0.5rem;" id="r-subtitle"></p>
-    </div>
-
-    <div class="team-card-report">
-      <h3>👥 گزارش عملکرد تیمی شما</h3>
-      <div class="role-reveal">
-        <div class="role-badge-big">
-          <span class="role-icon" id="r-role-icon">🤝</span>
-          <div class="role-name" id="r-role-name">هماهنگ‌کننده</div>
-          <div class="role-label">نقش غالب</div>
-        </div>
-        <p class="role-desc" id="r-role-desc"></p>
-      </div>
-
-      <h4 style="font-size:0.88rem; color:var(--muted); margin-bottom:1rem;">📈 شاخص‌های رفتاری</h4>
-      <div id="behavior-list"></div>
-    </div>
-
-    <div class="team-card-report">
-      <h3>💬 لحظه‌های کلیدی عملکرد شما</h3>
-      <div id="quotes-list"></div>
-    </div>
-
-    <div class="growth-card">
-      <h3>📌 توصیه توسعه‌ای</h3>
-      <div id="growth-text"></div>
-    </div>
-
-    <div class="major-impact">
-      <h3>🎯 تأثیر مهارت‌های تیمی بر انتخاب رشته</h3>
-      <p id="major-text"></p>
-    </div>
-
-    <div class="final-dashboard">
-      <h3>✅ داشبورد یکپارچه ماموریت آینده</h3>
-      <div class="dash-grid">
-        <div class="dash-item">
-          <span class="dash-icon">🏆</span>
-          <span class="dash-val gold" id="d-score">—</span>
-          <div class="dash-label">امتیاز کل (سناریو ۱)</div>
-        </div>
-        <div class="dash-item">
-          <span class="dash-icon">🧠</span>
-          <span class="dash-val cyan" id="d-profile">—</span>
-          <div class="dash-label">نیاز غالب (سناریو ۲)</div>
-        </div>
-        <div class="dash-item">
-          <span class="dash-icon">👥</span>
-          <span class="dash-val purple" id="d-role">—</span>
-          <div class="dash-label">نقش تیمی (سناریو ۳)</div>
-        </div>
-        <div class="dash-item">
-          <span class="dash-icon">🎯</span>
-          <span class="dash-val" style="color:var(--success); font-size:1rem;" id="d-suggest">—</span>
-          <div class="dash-label">پیشنهاد نهایی رشته</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="action-row">
-      <a href="../index.html" class="btn-purple">🏠 بازگشت به خانه اصلی</a>
-      <button class="btn-ghost" onclick="window.print()">🖨️ چاپ گزارش</button>
-    </div>
-  </div>
-</div>
-
-
-  <script src="/js/team.js" defer></script>
-</body>
+      <a class="home-button" href="../index.html">بازگشت به صفحه اصلی</a>
+    </main>
+  </body>
 </html>

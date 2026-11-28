@@ -113,11 +113,15 @@ nav > div:first-child {
   min-width: max-content;
 }
 
-nav > div:first-child img {
-  width: 44px;
-  height: 48px;
+nav > div:first-child .site-logo {
+  display: block;
+  flex: 0 0 48px;
+  width: 48px !important;
+  height: 56px !important;
+  max-width: none;
   object-fit: contain;
-  filter: drop-shadow(0 4px 12px rgba(96, 165, 250, 0.12));
+  opacity: 1;
+  filter: brightness(1.2) drop-shadow(0 4px 12px rgba(96, 165, 250, 0.22));
 }
 
 nav > div:nth-child(2) {
@@ -1043,9 +1047,10 @@ footer {
     font-size: 15px;
   }
 
-  nav > div:first-child img {
-    width: 38px;
-    height: 42px;
+  nav > div:first-child .site-logo {
+    flex-basis: 42px;
+    width: 42px !important;
+    height: 48px !important;
   }
 
   .nav-logo {
