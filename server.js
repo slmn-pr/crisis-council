@@ -61,11 +61,14 @@ async function verifyPassword(pw, stored) {
   );
 }
 
-function setSessionCookie(res, sid, maxAge) {
+function setSessionCookie(req, res, sid, maxAge) {
   return res.cookie("sid", sid, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // Only mark the cookie Secure when this request is actually HTTPS.
+    // Production deployments served over plain HTTP must still be able to
+    // establish a session until HTTPS is configured.
+    secure: req.secure,
     path: "/",
     maxAge,
   });
@@ -187,14 +190,7 @@ app.post("/api/login", async (req, res, next) => {
        ON CONFLICT (id) DO UPDATE SET user_id = EXCLUDED.user_id, expires_at = EXCLUDED.expires_at`,
       [sid, user.id],
     );
-    return res
-      .cookie("sid", sid, {
-        httpOnly: true,
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-        path: "/",
-        maxAge: SESSION_MAX_AGE_MS,
-      })
+    return setSessionCookie(req, res, sid, SESSION_MAX_AGE_MS)
       .status(200)
       .json({ user: publicUser(user) });
   } catch (error) {
@@ -221,7 +217,7 @@ app.post('/api/admin/login', loginLimiter, ah(async (req, res) => {
   await pool.query(
     `INSERT INTO sessions (id, user_id, expires_at) VALUES ($1, $2, NOW() + INTERVAL '8 hours')`,
     [sid, admin.id]);
-  setSessionCookie(res, sid, ADMIN_SESSION_MS).json({ user: publicUser(admin) });
+  setSessionCookie(req, res, sid, ADMIN_SESSION_MS).json({ user: publicUser(admin) });
 }));
 
 // ---------- admin API (everything below requires role=admin) ----------
