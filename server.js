@@ -346,6 +346,21 @@ admin.get('/export.csv', ah(async (req, res) => {
 app.use('/api/admin', loadUser, requireRole('admin'), admin);
 app.use('/admin', requireAdminPage, express.static(ADMIN_DIR));
 
+// Protect mission documents at the server boundary as well as in the browser.
+app.get(['/pages/scored.html', '/pages/analytical.html'], async (req, res, next) => {
+  try {
+    const user = await currentUser(req);
+    if (user?.role !== 'user') {
+      const page = path.basename(req.path);
+      return res.redirect(302, '/pages/login.html?next=' + encodeURIComponent(page));
+    }
+    res.set('Cache-Control', 'no-store');
+    return next();
+  } catch (error) {
+    return next(error);
+  }
+});
+
 app.get("/api/me", async (req, res, next) => {
   try {
     const user = await currentUser(req);
