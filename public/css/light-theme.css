@@ -1,6 +1,6 @@
 /* Shared default light theme for the public site and mission pages. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --light-bg: #f5f7fb;
   --light-surface: #ffffff;
   --light-surface-soft: #eef3fb;
@@ -9,20 +9,23 @@
   --light-border: #dce4f0;
   --light-shadow: 0 16px 40px rgba(31, 53, 86, .09);
 }
-html { color-scheme: dark !important; background: #070b14 !important; }
+html { color-scheme: light !important; background: var(--light-bg) !important; }
 body {
   color: var(--light-text) !important;
-  background: #070b14 !important;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(59,130,246,.09), transparent 32rem),
+    radial-gradient(ellipse at 92% 24%, rgba(124,58,237,.07), transparent 30rem),
+    linear-gradient(180deg, #fbfcff 0%, #f2f6fc 100%) !important;
 }
 nav, .topbar, footer {
-  color: #f1f5f9 !important;
-  background: rgba(7,11,23,.88) !important;
+  color: var(--light-text) !important;
+  background: rgba(255,255,255,.88) !important;
   border-color: var(--light-border) !important;
   box-shadow: 0 6px 24px rgba(31,53,86,.06) !important;
 }
-.nav-logo { color: #ffffff !important; background: none !important; -webkit-text-fill-color: #ffffff !important; }
-.btn-outline, .back-btn, .back-link { color: #e2e8f0 !important; background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.18) !important; }
-.btn-outline:hover, .back-btn:hover, .back-link:hover { color: #fff !important; background: rgba(96,165,250,.16) !important; }
+.nav-logo { color: #2457a6 !important; background: none !important; -webkit-text-fill-color: #2457a6 !important; }
+.btn-outline, .back-btn, .back-link { color: #315477 !important; background: #fff !important; border-color: #d5dfed !important; }
+.btn-outline:hover, .back-btn:hover, .back-link:hover { color: #174ea6 !important; background: #edf4ff !important; }
 .hero {
   background:
     radial-gradient(ellipse at 50% 4%, rgba(59,130,246,.12), transparent 38%),
@@ -59,7 +62,7 @@ nav, .topbar, footer {
 .divider { background: linear-gradient(90deg,transparent,#c6d8f1,#d5c9f5,transparent) !important; }
 footer { color: #64748b !important; }
 .footer-logo { color: #315477 !important; }
-.mission-badge { color: #ffffff !important; background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.18) !important; }
+.mission-badge { color: #365a91 !important; background: #edf4ff !important; border-color: #d4e2f5 !important; }
 .timer-bar { color: #a33d4d !important; background: #fff1f2 !important; border-color: #f3d2d8 !important; }
 .intro-title { background-image: linear-gradient(120deg,#173b70 8%,#b7791f 48%,#6354a5 95%) !important; }
 .intro-desc, .description { color: var(--light-muted) !important; }
@@ -75,11 +78,9 @@ footer { color: #64748b !important; }
 .result-score-label, .result-rank, .profile-desc { color: var(--light-muted) !important; }
 .status { color: #8a5a08 !important; background: #fff7df !important; border-color: #f2dfaa !important; }
 .eyebrow { color: #267c9a !important; }
-h1 { color: #f8fafc !important; }
+h1 { color: #172f52 !important; }
 .home-button { color: #fff !important; }
 :focus-visible { outline-color: #3978d6 !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-
-.user-session { color: #f8fafc !important; background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.18) !important; }
