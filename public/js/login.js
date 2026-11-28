@@ -70,9 +70,10 @@ function handleLogin() {
     const btn = document.getElementById('submit-btn');
     btn.disabled = true;
     API.login(profile).then(() => {
-        const allowed = ['scored.html', 'analytical.html', 'team.html'];
+        const allowed = ['scored.html', 'analytical.html'];
         const next = new URLSearchParams(location.search).get('next');
-        location.href = allowed.includes(next) ? next : 'scored.html';
+        const destination = allowed.includes(next) ? next : 'scored.html';
+        location.replace('/pages/' + destination);
     }).catch(err => {
         btn.disabled = false;
         alert('ورود ناموفق بود: ' + err.message);
