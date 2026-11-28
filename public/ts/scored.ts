@@ -578,7 +578,11 @@ renderRooms();
   window.showResults = function () {
     _show.apply(this, arguments);
     const total = rooms.reduce((a, r) => a + (roomScores[r.id] || 0), 0);
-    API.saveResult('scored', { roomScores: { ...roomScores }, finalScore: Math.round(total * 1.25) })
-      .catch(() => {});
+    const finalScore = Math.round(total * 1.25);
+    API.saveResult('scored', { roomScores: { ...roomScores }, finalScore })
+      .then(() => updateParticipantRank(finalScore))
+      .catch(() => {
+        document.getElementById('final-rank').textContent = 'ثبت نتیجه انجام نشد؛ رتبه قابل محاسبه نیست';
+      });
   };
 })();
