@@ -1,4 +1,4 @@
-const isLoginPage = /login\\.html$/.test(location.pathname);
+const isLoginPage = /login\.html$/.test(location.pathname);
 
 async function call<T>(method: string, url: string, body?: unknown): Promise<T> {
   const response = await fetch(url, {
