@@ -1,12 +1,15 @@
 {
-  "name": "crisis-council-2050-backend",
+  "name": "crisis-council-2050",
   "version": "1.0.0",
   "description": "شورای بحران ۲۰۵۰ with Express and PostgreSQL",
   "main": "server.js",
   "scripts": {
-    "build:client": "node scripts/build-client.cjs",
-    "prestart": "npm run build:client",
-    "start": "node server.js"
+    "build": "npm run typecheck && vite build && npm run build:legacy",
+    "build:legacy": "node scripts/build-client.cjs",
+    "dev": "concurrently --kill-others-on-fail \"node server.js\" \"vite --host 0.0.0.0\"",
+    "prestart": "npm run build",
+    "start": "node server.js",
+    "typecheck": "tsc --noEmit"
   },
   "engines": { "node": ">=20" },
   "dependencies": {
@@ -14,6 +17,13 @@
     "pg": "^8.13.1"
   },
   "devDependencies": {
-    "typescript": "^5.7.2"
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
   }
 }

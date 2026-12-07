@@ -1,0 +1,14 @@
+.avatar-field-group {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.avatar-field-group legend {
+  padding: 0;
+}
+
+.avatar-option:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 3px;
+}

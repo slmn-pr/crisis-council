@@ -8,12 +8,12 @@ const { promisify } = require("util");
 const PORT = Number(process.env.PORT) || 3000;
 
 const scrypt = promisify(crypto.scrypt);
-const ADMIN_DIR = path.join(__dirname, "admin");
 const ADMIN_SESSION_MS = 8 * 60 * 60 * 1000;
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const PUBLIC = path.join(__dirname, "public");
+const DIST = path.join(__dirname, "dist");
+const APP_INDEX = path.join(DIST, "index.html");
 const pool = new Pool(
   process.env.DATABASE_URL
     ? { connectionString: process.env.DATABASE_URL }
@@ -340,7 +340,10 @@ admin.get('/export.csv', ah(async (req, res) => {
 }));
 
 app.use('/api/admin', loadUser, requireRole('admin'), admin);
-app.use('/admin', requireAdminPage, express.static(ADMIN_DIR));
+app.use('/admin', requireAdminPage);
+app.get(['/admin', '/admin/*'], (req, res, next) => {
+  res.sendFile(APP_INDEX, (error) => error && next(error));
+});
 
 // Protect mission documents at the server boundary as well as in the browser.
 app.get(['/pages/scored.html', '/pages/analytical.html'], async (req, res, next) => {
@@ -351,11 +354,16 @@ app.get(['/pages/scored.html', '/pages/analytical.html'], async (req, res, next)
       return res.redirect(302, '/pages/login.html?next=' + encodeURIComponent(page));
     }
     res.set('Cache-Control', 'no-store');
-    return next();
+    return res.sendFile(APP_INDEX, (error) => error && next(error));
   } catch (error) {
     return next(error);
   }
 });
+
+app.get(
+  ['/pages/login.html', '/pages/team.html', '/pages/admin-login.html'],
+  (req, res, next) => res.sendFile(APP_INDEX, (error) => error && next(error)),
+);
 
 app.get("/api/me", async (req, res, next) => {
   try {
@@ -452,8 +460,10 @@ app.get("/api/leaderboard", async (req, res, next) => {
 });
 
 app.use("/api", (req, res) => sendError(res, 404, "not found"));
-app.use(express.static(PUBLIC));
-app.use((req, res) => res.status(404).type("text/plain").send("Page not found"));
+app.use(express.static(DIST));
+app.get("*", (req, res, next) => {
+  res.sendFile(APP_INDEX, (error) => error && next(error));
+});
 
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);

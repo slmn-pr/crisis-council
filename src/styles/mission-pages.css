@@ -1,0 +1,49 @@
+.mission-badge-scored {
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.scored-screen-intro {
+  position: relative;
+}
+
+.scored-intro-image {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: center;
+}
+
+.scored-finish {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+#finish-all-btn {
+  display: none;
+}
+
+.scored-question-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.scored-question-footer > div {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.analytical-scenario-counter {
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.analytical-highlight {
+  color: var(--cyan);
+}

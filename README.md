@@ -34,7 +34,7 @@ Requirements: Node.js 20+, npm, and a PostgreSQL database.
 npm install
 export ADMIN_USERNAME=admin
 export ADMIN_PASSWORD=choose-a-long-random-password
-npm start
+npm run dev
 ```
 
 On Windows PowerShell, use `$env:ADMIN_USERNAME="admin"` and
@@ -48,21 +48,29 @@ dashboard cannot be used. Set `DATABASE_URL` or the standard `PGHOST`,
 configure PostgreSQL (the local defaults are `localhost:5432`, user `crisis`,
 password `crisis_dev_password`, and database `crisis_council`).
 
-`npm start` builds the browser TypeScript into `public/js` before starting the
-server. Run `npm run build:client` to build it separately. The admin dashboard
-(`admin/`) is plain JavaScript and is not part of this build.
+`npm run dev` starts the Express API on port 3000 and the Vite development
+server on port 5173. Open <http://localhost:5173>. Vite proxies `/api` requests
+to Express. For a production-style local run, use `npm start`; it builds the
+React client with Vite and serves the production bundle through Express on
+port 3000.
+
+Run `npm run typecheck` to type-check the React client or `npm run build` to
+compile the retained mission scripts, type-check the React client, and create
+the production bundle in `dist/`.
 
 ## Structure
 
-- `server.js`: Express API, session/role handling, and static file servers.
+- `server.js`: Express API, session/role handling, and production static server.
+- `src/`: lazy-loaded React route components, shared hooks, and styles.
+- `index.html` and `vite.config.ts`: Vite entry point and development proxy.
 - `schema.sql`: PostgreSQL schema, also loaded automatically by the Compose
   database on its first initialization. It is idempotent and runs again on
   every server start.
-- `public/`: static HTML, extracted page CSS in `css/`, TypeScript sources in
-  `ts/`, and their browser JavaScript output in `js/`. Everything here is
-  public. `pages/admin-login.html` is the admin sign-in page.
-- `admin/`: admin dashboard (HTML, CSS, JS). Served at `/admin/` only to
-  signed-in admins. It is deliberately outside `public/`.
+- `public/`: browser images, stylesheets, and generated mission scripts copied
+  into `dist/` during builds.
+- `legacy-ts/`: TypeScript sources for the retained mission gameplay scripts.
+- `scripts/build-client.cjs`: compiles those mission sources into browser scripts.
+- `/admin/` serves the React dashboard and remains protected by the server.
 - `docker-compose.yml`: application and PostgreSQL services with a persistent
   database volume.
 
